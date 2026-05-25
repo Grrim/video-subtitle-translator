@@ -143,7 +143,4 @@ Ten system został opracowany jako część pracy magisterskiej na temat:
 Projekt edukacyjny - praca magisterska
 
 ## 👨‍💻 Autor
-
-- Grzegorz Fijałkowski
-- Zachodniopomorski Uniwersytet Technologiczny w Szczecinie
-- 2025
+Grzegorz Fijałkowski
