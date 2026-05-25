@@ -37,9 +37,9 @@ Aplikacja otworzy się automatycznie w przeglądarce pod adresem: `http://localh
 
 ## 🔧 Konfiguracja
 
-Klucze API są już skonfigurowane w pliku `.env`:
-- AssemblyAI API Key: `ba934c79d9f84dafadaac077837937d9`
-- DeepL API Key: `89fdb42c-3fb6-47df-b07d-ff14b19f6cc8:fx`
+Klucze API powinny znajdować się w pliku `.env`:
+- AssemblyAI API Key: `...`
+- DeepL API Key: `...`
 
 ## 📖 Instrukcja użytkowania
 
@@ -144,8 +144,6 @@ Projekt edukacyjny - praca magisterska
 
 ## 👨‍💻 Autor
 
-[Twoje imię i nazwisko]
-[Uczelnia]
-[Rok akademicki]
-
-python -m streamlit run main.py
+Grzegorz Fijałkowski
+Zachodniopomorski Uniwersytet Technologiczny w Szczecinie
+2025
