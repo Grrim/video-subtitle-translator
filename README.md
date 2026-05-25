@@ -1,15 +1,15 @@
-# 🎬 System Tłumaczenia Napisów Wideo
+# System Tłumaczenia Napisów Wideo
 
 **Profesjonalny system tłumaczenia mowy w treściach wideo dla pracy magisterskiej**
 
-## 📋 Opis
+## Opis
 
 System wykorzystuje najnowsze technologie AI do automatycznego generowania napisów w wybranym języku:
 - 🎤 **AssemblyAI** - rozpoznawanie mowy (ASR)
 - 🌍 **DeepL** - tłumaczenie maszynowe (MT)
 - 🎬 **FFmpeg** - przetwarzanie wideo
 
-## 🚀 Szybkie uruchomienie
+## Szybkie uruchomienie
 
 ### 1. Wymagania systemowe
 - Python 3.8 lub nowszy
@@ -35,20 +35,20 @@ streamlit run main.py
 
 Aplikacja otworzy się automatycznie w przeglądarce pod adresem: `http://localhost:8501`
 
-## 🔧 Konfiguracja
+## Konfiguracja
 
 Klucze API powinny znajdować się w pliku `.env`:
 - AssemblyAI API Key: `...`
 - DeepL API Key: `...`
 
-## 📖 Instrukcja użytkowania
+## Instrukcja użytkowania
 
 1. **Prześlij wideo** - wybierz plik wideo z dysku
 2. **Wybierz język** - wybierz język docelowy dla napisów
 3. **Rozpocznij przetwarzanie** - kliknij przycisk "Rozpocznij przetwarzanie"
 4. **Pobierz wyniki** - pobierz wideo z napisami i plik napisów
 
-## 🎯 Obsługiwane formaty
+## Obsługiwane formaty
 
 ### Wideo
 - MP4, AVI, MOV, MKV, WMV, FLV, WEBM
@@ -59,7 +59,7 @@ Klucze API powinny znajdować się w pliku `.env`:
 - VTT (WebVTT)
 - ASS (Advanced SubStation Alpha)
 
-## 🌍 Obsługiwane języki
+## Obsługiwane języki
 
 System obsługuje tłumaczenie na ponad 30 języków, w tym:
 - Polski, Angielski, Niemiecki, Francuski
@@ -67,7 +67,7 @@ System obsługuje tłumaczenie na ponad 30 języków, w tym:
 - Japoński, Chiński, Koreański, Arabski
 - I wiele innych...
 
-## 📁 Struktura projektu
+## Struktura projektu
 
 ```
 video-subtitle-translator/
@@ -92,7 +92,7 @@ video-subtitle-translator/
         └── logger.py
 ```
 
-## 🔍 Rozwiązywanie problemów
+## Rozwiązywanie problemów
 
 ### Błąd: "FFmpeg not found"
 ```bash
@@ -120,13 +120,13 @@ pip install -r requirements.txt --upgrade
 - Upewnij się, że klucze API są prawidłowe
 - Sprawdź limity API (AssemblyAI/DeepL)
 
-## 📊 Wydajność
+## Wydajność
 
 - **Transkrypcja**: ~1-2 minuty na minutę wideo
 - **Tłumaczenie**: ~10-30 sekund na 1000 słów
 - **Przetwarzanie wideo**: ~30 sekund na minutę wideo
 
-## 🎓 Praca magisterska
+## Praca magisterska
 
 Ten system został opracowany jako część pracy magisterskiej na temat:
 **"Zintegrowany system tłumaczenia mowy w treściach wideo z wykorzystaniem technologii ASR i MT"**
@@ -138,12 +138,12 @@ Ten system został opracowany jako część pracy magisterskiej na temat:
 - **DeepL API** - tłumaczenie maszynowe
 - **FFmpeg** - przetwarzanie multimediów
 
-## 📝 Licencja
+## Licencja
 
 Projekt edukacyjny - praca magisterska
 
 ## 👨‍💻 Autor
 
-Grzegorz Fijałkowski
-Zachodniopomorski Uniwersytet Technologiczny w Szczecinie
-2025
+- Grzegorz Fijałkowski
+- Zachodniopomorski Uniwersytet Technologiczny w Szczecinie
+- 2025
