@@ -1,146 +1,106 @@
-# System Tłumaczenia Napisów Wideo
+# subtrans — Video Subtitle Translation System
 
-**Profesjonalny system tłumaczenia mowy w treściach wideo dla pracy magisterskiej**
+Automated subtitle generation and translation for video content.
+Uses AssemblyAI for speech recognition and DeepL for machine translation.
 
-## Opis
-
-System wykorzystuje najnowsze technologie AI do automatycznego generowania napisów w wybranym języku:
-- 🎤 **AssemblyAI** - rozpoznawanie mowy (ASR)
-- 🌍 **DeepL** - tłumaczenie maszynowe (MT)
-- 🎬 **FFmpeg** - przetwarzanie wideo
-
-## Szybkie uruchomienie
-
-### 1. Wymagania systemowe
-- Python 3.8 lub nowszy
-- FFmpeg (zainstalowany w systemie)
-- Połączenie z internetem
-
-### 2. Instalacja
+## Quick Start
 
 ```bash
-# Sklonuj/pobierz projekt
-cd video-subtitle-translator
-
-# Zainstaluj zależności
 pip install -r requirements.txt
-```
-
-### 3. Uruchomienie
-
-```bash
-# Uruchom aplikację
 streamlit run main.py
 ```
 
-Aplikacja otworzy się automatycznie w przeglądarce pod adresem: `http://localhost:8501`
+App opens at `http://localhost:8501`.
 
-## Konfiguracja
+## Configuration
 
-Klucze API powinny znajdować się w pliku `.env`:
-- AssemblyAI API Key: `...`
-- DeepL API Key: `...`
+Create a `.env` file in the project root:
 
-## Instrukcja użytkowania
+```
+ASSEMBLYAI_API_KEY=your_key_here
+DEEPL_API_KEY=your_key_here
+```
 
-1. **Prześlij wideo** - wybierz plik wideo z dysku
-2. **Wybierz język** - wybierz język docelowy dla napisów
-3. **Rozpocznij przetwarzanie** - kliknij przycisk "Rozpocznij przetwarzanie"
-4. **Pobierz wyniki** - pobierz wideo z napisami i plik napisów
+Get keys from:
+- AssemblyAI: https://www.assemblyai.com/
+- DeepL: https://www.deepl.com/pro-api
 
-## Obsługiwane formaty
+## Requirements
 
-### Wideo
-- MP4, AVI, MOV, MKV, WMV, FLV, WEBM
-- M4V, 3GP, OGV, TS, MTS, M2TS
+- Python 3.8+
+- FFmpeg installed and on PATH
 
-### Napisy
-- SRT (SubRip)
-- VTT (WebVTT)
-- ASS (Advanced SubStation Alpha)
+## Supported Formats
 
-## Obsługiwane języki
+**Video input:** MP4, AVI, MOV, MKV, WMV, FLV, WEBM, M4V, 3GP, OGV, TS, MTS, M2TS
 
-System obsługuje tłumaczenie na ponad 30 języków, w tym:
-- Polski, Angielski, Niemiecki, Francuski
-- Hiszpański, Włoski, Portugalski, Rosyjski
-- Japoński, Chiński, Koreański, Arabski
-- I wiele innych...
+**Subtitle output:** SRT, VTT, ASS
 
-## Struktura projektu
+## Project Structure
 
 ```
 video-subtitle-translator/
-├── main.py                 # Punkt wejścia aplikacji
-├── requirements.txt        # Zależności Python
-├── .env                   # Konfiguracja API
-├── README.md              # Ta dokumentacja
-└── src/
-    ├── app.py             # Główna aplikacja Streamlit
-    ├── components/        # Komponenty UI
-    │   ├── file_uploader.py
-    │   ├── language_selector.py
-    │   ├── progress_tracker.py
-    │   └── video_player.py
-    ├── services/          # Serwisy biznesowe
-    │   ├── transcription_service.py
-    │   ├── translation_service.py
-    │   ├── subtitle_generator.py
-    │   └── video_processor.py
-    └── utils/             # Narzędzia pomocnicze
-        ├── config.py
-        └── logger.py
+├── main.py                  # Streamlit entry point
+├── requirements.txt
+├── .env                     # API keys (not committed)
+├── subtrans/
+│   ├── core/                # Transcription, translation, config
+│   │   ├── transcriber.py   # AssemblyAI wrapper
+│   │   ├── translator.py    # DeepL wrapper
+│   │   ├── settings.py      # Env/config management
+│   │   └── log.py           # Logging setup
+│   ├── media/               # Video/audio processing
+│   │   ├── ffmpeg_ops.py    # FFmpeg operations
+│   │   └── formats.py       # SRT/VTT/ASS writers
+│   ├── sync/                # Timing & synchronization
+│   │   ├── timing.py        # Word-level timing
+│   │   ├── blocks.py        # Block stabilization
+│   │   ├── audio_analysis.py # Audio feature analysis
+│   │   ├── utterances.py    # Utterance segmentation
+│   │   └── renderer.py      # Anti-flicker rendering
+│   ├── ui/                  # Streamlit interface
+│   │   ├── app.py           # Main application
+│   │   └── widgets.py       # UI components
+│   └── compat/              # Legacy compatibility shims
+└── src/                     # (deprecated, kept for reference)
 ```
 
-## Rozwiązywanie problemów
+## How It Works
 
-### Błąd: "FFmpeg not found"
+1. Upload a video file
+2. Audio is extracted (16kHz mono WAV, optimal for ASR)
+3. AssemblyAI transcribes with word-level timestamps + speaker detection
+4. DeepL translates to target language
+5. Audio sync correction aligns subtitles precisely
+6. Subtitles are rendered (multiple display modes available)
+7. FFmpeg burns subtitles into the output video
+
+## Display Modes
+
+- **Smooth progressive** — words appear in stable groups, no flicker
+- **Stable blocks** — larger fixed blocks, minimal transitions
+- **Fade transitions** — overlapping groups with fade effects
+- **YouTube style** — words accumulate progressively
+- **Individual** — one word at a time
+
+## Troubleshooting
+
+**FFmpeg not found:**
 ```bash
-# Windows (przez Chocolatey)
+# Windows
 choco install ffmpeg
-
-# Windows (przez winget)
-winget install ffmpeg
+# or: winget install ffmpeg
 
 # macOS
 brew install ffmpeg
 
-# Ubuntu/Debian
+# Linux
 sudo apt install ffmpeg
 ```
 
-### Błąd: "Module not found"
-```bash
-# Zainstaluj ponownie zależności
-pip install -r requirements.txt --upgrade
-```
+**librosa import errors:** librosa is optional. Audio sync features
+will be disabled if it's not installed, but everything else works.
 
-### Błąd API
-- Sprawdź połączenie z internetem
-- Upewnij się, że klucze API są prawidłowe
-- Sprawdź limity API (AssemblyAI/DeepL)
+## Author
 
-## Wydajność
-
-- **Transkrypcja**: ~1-2 minuty na minutę wideo
-- **Tłumaczenie**: ~10-30 sekund na 1000 słów
-- **Przetwarzanie wideo**: ~30 sekund na minutę wideo
-
-## Praca magisterska
-
-Ten system został opracowany jako część pracy magisterskiej na temat:
-**"Zintegrowany system tłumaczenia mowy w treściach wideo z wykorzystaniem technologii ASR i MT"**
-
-### Technologie użyte:
-- **Python 3.8+** - język programowania
-- **Streamlit** - framework webowy
-- **AssemblyAI API** - rozpoznawanie mowy
-- **DeepL API** - tłumaczenie maszynowe
-- **FFmpeg** - przetwarzanie multimediów
-
-## Licencja
-
-Projekt edukacyjny - praca magisterska
-
-## 👨‍💻 Autor
-Grzegorz Fijałkowski
+Grzegorz Fijałkowski — Master's thesis project

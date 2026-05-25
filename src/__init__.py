@@ -1,1 +1,0 @@
-# Video Subtitle Translation System
