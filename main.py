@@ -4,7 +4,7 @@ Video Subtitle Translation System
 Główny punkt wejścia aplikacji - System tłumaczenia napisów wideo
 Wykorzystuje AssemblyAI do ASR i DeepL do tłumaczenia maszynowego
 
-Autor: [Twoje imię]
+Autor: Grzegorz Fijałkowski
 Praca magisterska: System tłumaczenia mowy w treściach wideo
 """
 
